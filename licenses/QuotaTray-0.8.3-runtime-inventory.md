@@ -1,6 +1,6 @@
-# QuotaTray 0.8.2 runtime component inventory
+# QuotaTray 0.8.3 runtime component inventory
 
-Scope: QuotaTray 0.8.2 Windows x64 release frozen payload. The checked clean build contains 27 native DLL/PYD items. Source provenance is checked from the PyInstaller COLLECT TOC by `tools/verify_frozen.py`.
+Scope: QuotaTray 0.8.3 Windows x64 release frozen payload. The checked clean build contains 27 native DLL/PYD items. Source provenance is checked from the PyInstaller COLLECT TOC by `tools/verify_frozen.py`.
 
 ## Required native runtime
 

@@ -73,7 +73,6 @@ def main() -> int:
     from PySide6.QtCore import Qt, QThread, QTimer
     from PySide6.QtWidgets import QApplication, QMessageBox
 
-    from codex_usage_monitor.process_guard import terminate_duplicate_app_processes
     from codex_usage_monitor.single_instance import SingleInstanceGuard
     from codex_usage_monitor.ui.tray import TrayController, UsageWorker
 
@@ -109,12 +108,6 @@ def main() -> int:
     event_timer = QTimer()
     event_timer.setInterval(500)
     event_timer.timeout.connect(lambda: _poll_windows_events(windows_guard, controller))
-    process_guard_timer = QTimer()
-    process_guard_timer.setInterval(2000)
-    process_guard_timer.timeout.connect(
-        lambda: _terminate_duplicate_processes(terminate_duplicate_app_processes)
-    )
-
     thread = QThread()
     worker = UsageWorker(app_settings)
     worker.moveToThread(thread)
@@ -128,7 +121,6 @@ def main() -> int:
 
     thread.start()
     event_timer.start()
-    process_guard_timer.start()
     try:
         controller.start()
         exit_code = app.exec()
@@ -154,12 +146,6 @@ def _poll_windows_events(windows_guard: WindowsInstanceGuard, controller) -> Non
 def _close_guards(guard, windows_guard: WindowsInstanceGuard) -> None:
     guard.close()
     windows_guard.close()
-
-
-def _terminate_duplicate_processes(terminator) -> None:
-    terminated = terminator()
-    if terminated:
-        logger.warning("Terminated duplicate app processes: %s", ",".join(map(str, terminated)))
 
 
 def _excepthook(exc_type, exc, tb) -> None:

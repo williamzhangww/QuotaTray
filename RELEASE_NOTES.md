@@ -1,3 +1,18 @@
+# QuotaTray 0.8.3
+
+## Fix
+
+- Removed the background PowerShell process scan that could trigger a `powershell.exe` startup error (`0xc0000142`) during Windows shutdown or restart. QuotaTray uses its existing Windows single-instance guard.
+
+## Installer
+
+- Download `QuotaTray-0.8.3-Setup.exe` from the [QuotaTray v0.8.3 GitHub Release](https://github.com/williamzhangww/QuotaTray/releases/tag/v0.8.3) and verify it against `SHA256SUMS.txt`.
+- Install over v0.8.2 to keep your settings and quota history. The installer is unsigned, so Windows SmartScreen may display a warning.
+
+The release includes the QtBase and PySide6 source archives corresponding to the bundled Qt 6.11.2 runtime.
+
+---
+
 # QuotaTray 0.8.2
 
 An unofficial Windows tray monitor for OpenAI Codex usage limits.

@@ -9,7 +9,6 @@ import codex_usage_monitor.resources as resources_module
 from codex_usage_monitor.app_paths import app_data_dir, database_path, logs_dir, settings_dir
 from codex_usage_monitor.config import load_config
 from codex_usage_monitor.providers import codex_usage_provider
-from codex_usage_monitor import process_guard
 from codex_usage_monitor.release_metadata import release_metadata, version_tuple
 from codex_usage_monitor.startup import APP_RUN_VALUE, StartupManager
 from codex_usage_monitor.version import __version__
@@ -20,9 +19,9 @@ from tools.generate_release_metadata import _installer_version_text, _version_in
 def test_release_version_consistency() -> None:
     metadata = release_metadata()
 
-    assert __version__ == "0.8.2"
+    assert __version__ == "0.8.3"
     assert metadata.version == __version__
-    assert version_tuple() == (0, 8, 2, 0)
+    assert version_tuple() == (0, 8, 3, 0)
 
 
 def test_installer_rejects_legacy_registered_install_location() -> None:
@@ -119,24 +118,6 @@ def test_windows_instance_names_are_stable() -> None:
     assert QUIT_EVENT_NAME == "Local\\QuotaTray.SingleInstance.Quit"
     assert WAIT_TIMEOUT == 258
     assert hasattr(main_module.WindowsInstanceGuard, "wait_until_released")
-
-
-def test_duplicate_process_scan_excludes_quit_helpers(monkeypatch) -> None:
-    captured = {}
-
-    class Result:
-        stdout = '"ProcessId","ExecutablePath"\r\n"123","C:\\Apps\\QuotaTray.exe"\r\n'
-
-    def fake_run(command, **kwargs):
-        captured["command"] = command
-        return Result()
-
-    monkeypatch.setattr(process_guard.subprocess, "run", fake_run)
-    assert process_guard._quotatray_processes() == [(123, r"C:\Apps\QuotaTray.exe")]
-    command_text = captured["command"][-1]
-    assert "--quit" in command_text
-    assert "Win32_Process" in command_text
-
 
 
 def test_quit_command_without_existing_instance_exits_before_app_start(monkeypatch) -> None:
